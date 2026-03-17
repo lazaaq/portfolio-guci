@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | GUCI | GUCI – BPS Kab. Tegal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<style>
+:root { --teal: #0f766e; --teal-dark: #115e59; --teal-mid: #0e7490; }
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #f8fafc; }
+a { text-decoration: none; color: inherit; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.fade-in { animation: fadeIn .6s ease-out forwards; }
+.sidebar { background: linear-gradient(135deg, #0f766e 0%, #0e7490 100%); width: 280px; min-height: 100vh; flex-shrink: 0; display: flex; flex-direction: column; }
+.sidebar-logo { padding: 1.5rem 1.25rem 1rem; border-bottom: 1px solid rgba(255,255,255,.15); display:flex; align-items:center; gap:.85rem; text-decoration:none; }
+.sidebar-logo-icon { width:52px; height:52px; background:rgba(255,255,255,.18); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; }
+.sidebar-logo-text h2 { font-size:1.25rem; font-weight:800; color:white; letter-spacing:.03em; }
+.sidebar-logo-text p { font-size:.7rem; color:rgba(255,255,255,.75); line-height:1.35; }
+.sidebar-nav { padding: .85rem .85rem; flex:1; overflow-y:auto; }
+.sidebar-group-label { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.45); padding:.6rem .5rem .25rem; }
+.sidebar-link { display:flex; align-items:center; gap:.6rem; padding:.6rem .75rem; border-radius:10px; color:rgba(255,255,255,.8); font-size:.8rem; font-weight:500; transition:all .2s; margin-bottom:2px; }
+.sidebar-link:hover, .sidebar-link.active { background:rgba(255,255,255,.15); color:white; }
+.sidebar-link svg { width:17px; height:17px; flex-shrink:0; opacity:.85; }
+.sidebar-link.active svg { opacity:1; }
+.sidebar-user { padding:.75rem .85rem; border-top:1px solid rgba(255,255,255,.15); }
+.navbar { background:white; border-bottom:1px solid #e2e8f0; padding:.7rem 1.5rem; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:30; }
+.navbar-breadcrumb { font-size:.8rem; color:#64748b; }
+.navbar-breadcrumb a { color:#0f766e; font-weight:500; }
+.navbar-right { display:flex; align-items:center; gap:.75rem; }
+.avatar-btn { width:36px; height:36px; border-radius:50%; background:#dbeafe; color:#1e40af; font-weight:700; font-size:.85rem; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.page-wrapper { display:flex; min-height:100vh; }
+.main-area { flex:1; min-width:0; display:flex; flex-direction:column; }
+.main-content { padding:1.5rem 1.75rem; flex:1; }
+.card { background:white; border-radius:1rem; border:1px solid #e2e8f0; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.card-header { padding:1rem 1.25rem; border-bottom:1px solid #f1f5f9; display:flex; align-items:center; justify-content:space-between; }
+.card-body { padding:1.25rem; }
+.btn-teal { background:var(--teal); color:white; border:none; padding:.5rem 1.1rem; border-radius:10px; font-size:.82rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:all .2s; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+.btn-teal:hover { background:var(--teal-dark); transform:translateY(-1px); }
+.btn-outline { background:white; border:1px solid #e2e8f0; color:#374151; padding:.5rem 1.1rem; border-radius:10px; font-size:.82rem; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:all .2s; }
+.btn-outline:hover { border-color:#0f766e; color:#0f766e; }
+.badge { display:inline-flex; align-items:center; padding:.2rem .65rem; border-radius:9999px; font-size:.7rem; font-weight:600; }
+.badge-draft     { background:#f1f5f9; color:#64748b; }
+.badge-diperiksa { background:#dbeafe; color:#1d4ed8; }
+.badge-disetujui { background:#dcfce7; color:#15803d; }
+.badge-perbaikan { background:#fef9c3; color:#a16207; }
+.badge-ditolak   { background:#fee2e2; color:#dc2626; }
+.badge-selesai   { background:#e0f2fe; color:#0369a1; }
+.form-label { display:block; font-size:.8rem; font-weight:600; color:#374151; margin-bottom:.4rem; }
+.form-input { width:100%; border:1px solid #d1d5db; border-radius:10px; padding:.6rem .85rem; font-size:.85rem; outline:none; font-family:inherit; transition:border .15s; }
+.form-input:focus { border-color:#0f766e; box-shadow:0 0 0 3px rgba(15,118,110,.12); }
+.form-select { width:100%; border:1px solid #d1d5db; border-radius:10px; padding:.6rem .85rem; font-size:.85rem; outline:none; font-family:inherit; }
+.tbl-head { background:#f8fafc; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#64748b; }
+.tbl-head th { padding:.75rem 1rem; border-bottom:2px solid #e2e8f0; }
+.tbl-row td { padding:.75rem 1rem; border-bottom:1px solid #f1f5f9; font-size:.84rem; color:#374151; vertical-align:middle; }
+.tbl-row:hover td { background:#f8fafc; }
+.demo-note { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:.6rem 1rem; font-size:.78rem; color:#166534; margin-bottom:1rem; }
+.demo-badge { position:fixed; bottom:1.25rem; right:1.25rem; z-index:9999; background:#0f766e; color:white; padding:5px 14px; border-radius:9999px; font-size:11.5px; font-weight:700; box-shadow:0 4px 12px rgba(15,118,110,.4); }
+.kpi-card { background:white; border-radius:1rem; border:1px solid #e2e8f0; padding:1.25rem; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.kpi-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
+.kpi-value { font-size:1.75rem; font-weight:800; color:#0f172a; }
+.kpi-label { font-size:.75rem; font-weight:500; color:#64748b; text-transform:uppercase; letter-spacing:.05em; }
+.progress-bar { height:8px; border-radius:9999px; background:#e2e8f0; overflow:hidden; }
+.progress-fill { height:100%; border-radius:9999px; background:linear-gradient(90deg,#0f766e,#0e7490); transition:width .6s; }
+</style>
+</head>
+<body>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc;padding:1rem;">
+<div style="display:flex;max-width:900px;width:100%;background:white;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.12);">
+    <!-- Brand left -->
+    <div style="flex:1;background:linear-gradient(135deg,#0f766e 0%,#0e7490 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;color:white;text-align:center;">
+        <div style="font-size:4rem;margin-bottom:1rem;">📊</div>
+        <h1 style="font-size:2.5rem;font-weight:800;letter-spacing:.04em;margin-bottom:.5rem;">GUCI</h1>
+        <p style="font-size:.95rem;opacity:.85;line-height:1.6;">Guides For Creating Publications<br>BPS Kabupaten Tegal</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;width:100%;">
+            <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.4rem;font-weight:800;">48</div><div style="font-size:.7rem;opacity:.75;margin-top:.2rem;">BRS Tahun Ini</div></div><div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.4rem;font-weight:800;">156</div><div style="font-size:.7rem;opacity:.75;margin-top:.2rem;">Total Publikasi</div></div><div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.4rem;font-weight:800;">12</div><div style="font-size:.7rem;opacity:.75;margin-top:.2rem;">Pegawai Aktif</div></div><div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.4rem;font-weight:800;">8</div><div style="font-size:.7rem;opacity:.75;margin-top:.2rem;">Kecamatan</div></div>
+        </div>
+    </div>
+    <!-- Form right -->
+    <div style="flex:1;padding:3rem;display:flex;flex-direction:column;justify-content:center;">
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1.75rem;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Badan_Pusat_Statistik.svg/240px-Badan_Pusat_Statistik.svg.png" style="height:36px;width:auto;" alt="BPS">
+            <div>
+                <div style="font-size:.85rem;font-weight:700;color:#0f172a;">Badan Pusat Statistik</div>
+                <div style="font-size:.72rem;color:#64748b;">Kabupaten Tegal</div>
+            </div>
+        </div>
+        <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:.35rem;">Selamat Datang 👋</h2>
+        <p style="font-size:.85rem;color:#64748b;margin-bottom:1.5rem;">Masuk ke sistem GUCI untuk mengelola publikasi statistik</p>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:.6rem .9rem;font-size:.78rem;color:#166534;margin-bottom:1.25rem;">⚠️ <strong>Demo</strong> — Klik Masuk untuk melihat dashboard</div>
+        <div style="display:flex;flex-direction:column;gap:.85rem;">
+            <div>
+                <label class="form-label">Email</label>
+                <input type="email" value="admin@bps.go.id" class="form-input">
+            </div>
+            <div>
+                <label class="form-label">Password</label>
+                <input type="password" value="••••••••" class="form-input">
+            </div>
+            <a href="../dashboard.html" style="display:block;margin-top:.35rem;">
+                <button class="btn-teal" style="width:100%;justify-content:center;padding:.75rem;font-size:.9rem;">
+                    Masuk ke Sistem
+                </button>
+            </a>
+        </div>
+    </div>
+</div>
+</div>
+
+<div class="demo-badge">🎓 Portfolio Demo</div>
+
+</body></html>
